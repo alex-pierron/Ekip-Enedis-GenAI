@@ -79,17 +79,20 @@ def extract_articles_as_pdf(input_pdf_path, output_dir):
 
     # Ouvrir le fichier PDF source
     for i, (start_page, end_page) in enumerate(article_page_ranges):
-        output_pdf_path = os.path.join(output_dir, f"article_{i}.pdf")
+        output_pdf_path = os.path.join(output_dir, f"article{i}.pdf")
         extract_pages(input_pdf_path, output_pdf_path, start_page, end_page)
 
 
 if __name__ == "__main__":
     # Example usage
-    input_pdf = "./pdf/data/Revue-Médias - DR Nord-Pas-de-Calais du 02012025.pdf"  # Path to the input PDF
-    output_dir = "./pdf/data/articles"  # Directory to save the extracted articles
+    src_dir = "./pdf/data/"  # Path to the input PDF
 
-    # Create the output directory if it doesn't exist
-    if not os.path.exists(output_dir):
-        os.makedirs(output_dir)
+    for i, file in enumerate(os.listdir(src_dir)):
+        # Create the output directory if it doesn't exist
+        filepath = os.path.join(src_dir, file)
+        output_dir = f"./pdf/pdf{i}"  # Directory to save the extracted articles
+        if not os.path.exists(output_dir):
+            os.makedirs(output_dir)
 
-    extract_articles_as_pdf(input_pdf, output_dir)
+        print(f"Processing file: {filepath}")
+        extract_articles_as_pdf(filepath, output_dir)
